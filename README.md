@@ -1,0 +1,111 @@
+# SoleCare
+
+Doorstep sneaker cleaning for your community. Android app (Expo + React Native) with a Supabase backend.
+The full spec is in [`docs/PRD.md`](docs/PRD.md) (v0.5); the build plan and test checklist are in [`MASTER.md`](MASTER.md).
+
+| Layer | What |
+|---|---|
+| App | Expo SDK 58, React Native 0.88, Expo Router, NativeWind 4, TypeScript |
+| Backend | Supabase: Postgres + Row-Level Security, Auth (email + password), Storage (`pair-photos`, private), Edge Functions, pg_cron |
+| Tests | Jest (27 rule tests), SQL rule tests (`supabase/tests/rules_test.sql`) |
+
+## 1. One-time setup
+
+### 1.1 Install
+
+```bash
+npm install
+cp .env.example .env      # then fill in the values (see 1.2)
+```
+
+### 1.2 Supabase project
+
+1. Create a project at supabase.com (region closest to South Africa).
+2. **Project Settings → API**: copy the Project URL and anon key into `.env` as `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`. Copy the **service role** key into `SUPABASE_SERVICE_ROLE_KEY` (secret, only used by the seed script). Choose a test password for `SEED_PASSWORD`.
+3. **Database → Extensions**: enable `pg_cron` and `pg_net`.
+4. **Run the migrations** — either:
+   - **Easiest:** open **SQL Editor**, then paste and run each file in `supabase/migrations/` **in order** (0001 → 0006); or
+   - **CLI:** `npx supabase login`, `npx supabase link --project-ref <ref>`, `npx supabase db push`.
+5. **Store the two secrets the photo-cleanup job needs** (SQL Editor, never commit these):
+   ```sql
+   select vault.create_secret('https://<project-ref>.supabase.co', 'project_url');
+   select vault.create_secret('<service role key>', 'service_role_key');
+   ```
+6. **Deploy the Edge Functions:**
+   ```bash
+   npx supabase functions deploy delete-account
+   npx supabase functions deploy cleanup-photos --no-verify-jwt
+   ```
+7. **Authentication settings:**
+   - Providers → Email: enabled, **Confirm email ON**, minimum password length 8.
+   - URL Configuration → Redirect URLs: add `solecare://**` and, for Expo Go testing, `exp://**`.
+8. **Seed the sample data** (fresh project only): `npm run seed`
+
+### 1.3 Run the app
+
+```bash
+npx expo start
+```
+
+Scan the QR code with **Expo Go** on your Android phone (same Wi-Fi as your computer).
+
+Test logins (password = your `SEED_PASSWORD`):
+
+| Role | Email |
+|---|---|
+| Customer | lindiwe.zulu@example.com |
+| Customer (no orders, for empty states) | pieter.vanwyk@example.com |
+| Runner | sizwe.dlamini@example.com |
+
+## 2. Admin work (Supabase dashboard, PRD 2.5)
+
+| Task | Where |
+|---|---|
+| Assign a Runner | Table Editor → `orders` → set `runner_id` to the Runner's profile id |
+| Move an Order to Cleaning / Ready for delivery | `orders.status` → `cleaning`, then `ready_for_delivery` (other jumps are refused) |
+| Reschedule a missed pickup (BR14) | `orders.pickup_date` / `pickup_slot` while Booked (full slots, Sundays and closed dates are refused) |
+| Create a Runner | Authentication → Add user (email + password, auto-confirm). Then Table Editor → `profiles` → insert a row with that user's `id`, `full_name`, `phone` (+27…), `role = runner`, `is_18_or_older = true` |
+| Close a date (public holiday) | `closed_dates` → insert `closed_on` |
+| Add/switch off a suburb | `suburbs` (`is_active`) |
+| EFT bank details (BR18) | `payment_settings` (one row) |
+| Review a report (BR11, BR16) | `reports` → set `status` to `resolved` or `dismissed`, fill `resolution_note`, `compensation_amount` |
+
+Every rule (prices, slot limit, status steps, totals) is enforced by the database, so the dashboard can't break them either.
+
+## 3. Tests
+
+```bash
+npm test            # Jest: BR1, BR2, BR4, BR5, BR6, BR8, BR9, BR11, BR12, BR14, formats, messages
+npm run typecheck   # TypeScript
+```
+
+Database rule tests run on a plain local PostgreSQL 15+ (not your Supabase project):
+
+```bash
+createdb solecare_test
+psql -d solecare_test -f supabase/tests/_local_stub.sql
+for f in supabase/migrations/2026110800000{1,2,3,4}_*.sql; do psql -d solecare_test -v ON_ERROR_STOP=1 -f "$f"; done
+psql -d solecare_test -v ON_ERROR_STOP=1 -f supabase/tests/rules_test.sql   # ends with: ALL DATABASE TESTS PASSED
+```
+
+Manual tests: the checklist in `MASTER.md` section 6.
+
+## 4. Build an APK (Phase 5)
+
+```bash
+npx eas-cli@latest build --platform android --profile preview
+```
+
+## 5. How it fits together
+
+- **Reading** data: the app reads tables directly; Row-Level Security decides who sees which rows (`supabase/migrations/…_security.sql`).
+- **Changing** data: the app calls database functions (`book_order`, `cancel_order`, `runner_save_pair`, `runner_finish_pickup`, …) in `…_rpc.sql`. They check who is calling and apply the business rules. Errors come back as codes (e.g. `SLOT_FULL`) that `lib/errors.ts` turns into the exact PRD messages.
+- **Photos**: taken with `expo-camera`, resized to ≤1080 px and compressed under 300 KB by `lib/photo.ts` (re-encoding drops GPS/EXIF), uploaded to `pair-photos/<order>/<pair>/<type>.jpg`.
+- **Scheduled jobs** (`…_cron.sql`): Late flag hourly (BR9), purge old notifications and 5-year-old anonymised orders daily (BR17), delete 90-day-old photos daily via the `cleanup-photos` Edge Function (BR15).
+- **Account deletion**: the `delete-account` Edge Function removes photos from Storage, anonymises Orders (BR17) and deletes the login.
+
+## 6. Known limits (v1)
+
+- The 5-wrong-passwords lock is per email, so someone who knows an email could lock it for 15 minutes.
+- "Stay logged in 30 days" is enforced on the phone.
+- Sample photos in `supabase/seed/photos` are placeholders; replace them with photos you have the right to use before the pilot.
