@@ -1,7 +1,7 @@
 // S8 Profile (US11; Section 5, BR13, BR17)
 import { router } from 'expo-router';
 import { ChevronRight } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -38,8 +38,9 @@ export default function Profile() {
   const [blocker, setBlocker] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
 
-  useEffect(() => {
-    if (!profile) return;
+  const [loadedProfile, setLoadedProfile] = useState<typeof profile>(null);
+  if (profile && profile !== loadedProfile) {
+    setLoadedProfile(profile);
     setForm({
       fullName: profile.full_name,
       phone: phoneLabel(profile.phone),
@@ -47,7 +48,7 @@ export default function Profile() {
       notes: profile.delivery_notes ?? '',
     });
     setSuburbId(profile.suburb_id);
-  }, [profile]);
+  }
 
   const set = (key: keyof typeof form) => (v: string) => setForm((f) => ({ ...f, [key]: v }));
   const errors = {

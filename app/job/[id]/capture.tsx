@@ -46,12 +46,17 @@ export default function CapturePhotos() {
       .then(({ data }) => setPairs((data as Pair[]) ?? []));
   }, [orderId]);
 
-  useEffect(() => {
+  // Reset the form when the Runner moves to another pair, then load any saved draft for it
+  const [shownPair, setShownPair] = useState(pairId);
+  if (pairId !== shownPair) {
+    setShownPair(pairId);
     setDraft(EMPTY);
     setUploading({});
     setError(null);
     setNotCollected(false);
     setReason(null);
+  }
+  useEffect(() => {
     loadCaptureDraft(pairId).then((d) => d && setDraft(d));
   }, [pairId]);
 

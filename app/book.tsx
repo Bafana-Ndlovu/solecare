@@ -45,26 +45,38 @@ export default function BookPickup() {
     saveBookingDraft(next);
   };
 
-  const loadSlots = useCallback(async () => {
-    setLoadFailed(false);
+  // Fetch closed dates and slot counts; state is only set once the data is back
+  const fetchSlots = useCallback(async () => {
     const from = sastDate(now);
     const to = dates[dates.length - 1];
     const [closedRes, slotRes] = await Promise.all([
       supabase.from('closed_dates').select('closed_on').gte('closed_on', from).lte('closed_on', to),
       supabase.rpc('slot_availability', { p_from: from, p_to: to }),
     ]);
-    if (closedRes.error || slotRes.error) return setLoadFailed(true);
-    setClosed(new Set((closedRes.data ?? []).map((r: { closed_on: string }) => r.closed_on)));
+    if (closedRes.error || slotRes.error) return null;
     const c: Record<string, number> = {};
     for (const r of (slotRes.data ?? []) as { pickup_date: string; pickup_slot: Slot; booked: number }[]) {
       c[`${r.pickup_date}|${r.pickup_slot}`] = r.booked;
     }
-    setCounts(c);
+    return { closed: new Set((closedRes.data ?? []).map((r: { closed_on: string }) => r.closed_on)), counts: c };
   }, [now, dates]);
 
+  const applySlots = (result: Awaited<ReturnType<typeof fetchSlots>>) => {
+    if (!result) return setLoadFailed(true);
+    setLoadFailed(false);
+    setClosed(result.closed);
+    setCounts(result.counts);
+  };
+  const loadSlots = () => fetchSlots().then(applySlots);
+
   useEffect(() => {
-    loadSlots();
-  }, [loadSlots]);
+    fetchSlots().then((result) => {
+      if (!result) return setLoadFailed(true);
+      setLoadFailed(false);
+      setClosed(result.closed);
+      setCounts(result.counts);
+    });
+  }, [fetchSlots]);
 
   useEffect(() => {
     if (!profile?.suburb_id) return;

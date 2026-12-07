@@ -30,7 +30,7 @@ export default function ForgotPassword() {
   return (
     <Screen header={<Header title="Reset password" />}>
       {state === 'sent' ? <Banner kind="info" text="If an account exists for this email, we've sent a reset link." /> : null}
-      <Text className="mb-4 text-body text-muted">Enter your email and we'll send you a reset link.</Text>
+      <Text className="mb-4 text-body text-muted">{"Enter your email and we'll send you a reset link."}</Text>
       <Field label="Email" placeholder="Email" value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" />
       <Button label="Send link" loading={loading} disabled={!validEmail(email) || !online} onPress={send} />
       {state === 'error' ? (

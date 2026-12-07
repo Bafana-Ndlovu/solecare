@@ -1,6 +1,6 @@
 // Modals and bottom sheets M1–M6 (PRD 8.2)
 import { Banknote, CreditCard, ImageOff, Star, Trash2, TriangleAlert, X } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Image, Modal, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -30,7 +30,7 @@ export function DeleteAccountDialog({
         <Trash2 size={22} color={colors.danger} />
       </View>
       <Text className="mb-2 font-bold text-heading text-ink">Delete your account?</Text>
-      <Text className="mb-4 text-body text-muted">This permanently deletes your profile, orders and photos. It can't be undone.</Text>
+      <Text className="mb-4 text-body text-muted">{"This permanently deletes your profile, orders and photos. It can't be undone."}</Text>
       {blocker ? (
         <>
           <Banner kind="info" text={blocker} />
@@ -101,12 +101,14 @@ export function ReportSheet({
   const online = useOnline();
   const [reason, setReason] = useState<ReportReason | null>(null);
   const [details, setDetails] = useState('');
-  useEffect(() => {
+  const [wasVisible, setWasVisible] = useState(visible);
+  if (visible !== wasVisible) {
+    setWasVisible(visible);
     if (visible) {
       setReason(null);
       setDetails('');
     }
-  }, [visible]);
+  }
   return (
     <Sheet visible={visible} onClose={onClose} title="Report a problem">
       <View accessibilityRole="radiogroup">
@@ -145,12 +147,14 @@ export function RateDialog({
   const online = useOnline();
   const [stars, setStars] = useState(0);
   const [comment, setComment] = useState('');
-  useEffect(() => {
+  const [wasVisible, setWasVisible] = useState(visible);
+  if (visible !== wasVisible) {
+    setWasVisible(visible);
     if (visible) {
       setStars(0);
       setComment('');
     }
-  }, [visible]);
+  }
   return (
     <Dialog visible={visible} onClose={onClose}>
       <Text className="mb-4 text-center font-bold text-heading text-ink">How was your clean?</Text>
@@ -194,12 +198,14 @@ export function ConfirmDeliverySheet({
   const online = useOnline();
   const [method, setMethod] = useState<PaymentMethod | null>(null);
   const [notPaid, setNotPaid] = useState(false);
-  useEffect(() => {
+  const [wasVisible, setWasVisible] = useState(visible);
+  if (visible !== wasVisible) {
+    setWasVisible(visible);
     if (visible) {
       setMethod(null);
       setNotPaid(false);
     }
-  }, [visible]);
+  }
 
   return (
     <Sheet visible={visible} onClose={onClose} title="Confirm delivery">
