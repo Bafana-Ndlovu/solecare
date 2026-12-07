@@ -226,7 +226,7 @@ export default function OrderDetails() {
               <View className="mr-2 rounded bg-teal-light px-1.5 py-0.5">
                 <Text className="font-semibold text-small text-teal">{pair.tag}</Text>
               </View>
-              <View className="flex-1">
+              <View className="mr-2 flex-1">
                 <Text className="font-semibold text-body text-ink">{pair.name}</Text>
                 <Text className="text-small text-muted">
                   {pair.pair_status === 'not_collected'
