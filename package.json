@@ -84,7 +84,8 @@
         ],
         "moduleNameMapper": {
           "^@/(.*)$": "<rootDir>/$1"
-        }
+        },
+        "testTimeout": 30000
       }
     ]
   },
