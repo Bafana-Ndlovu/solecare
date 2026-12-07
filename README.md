@@ -24,7 +24,7 @@ cp .env.example .env      # then fill in the values (see 1.2)
 2. **Project Settings → API**: copy the Project URL and anon key into `.env` as `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`. Copy the **service role** key into `SUPABASE_SERVICE_ROLE_KEY` (secret, only used by the seed script). Choose a test password for `SEED_PASSWORD`.
 3. **Database → Extensions**: enable `pg_cron` and `pg_net`.
 4. **Run the migrations** — either:
-   - **Easiest:** open **SQL Editor**, then paste and run each file in `supabase/migrations/` **in order** (0001 → 0006); or
+   - **Easiest:** open **SQL Editor**, then paste and run each file in `supabase/migrations/` **in order** (0001 → 0007); or
    - **CLI:** `npx supabase login`, `npx supabase link --project-ref <ref>`, `npx supabase db push`.
 5. **Store the two secrets the photo-cleanup job needs** (SQL Editor, never commit these):
    ```sql
@@ -85,7 +85,7 @@ Database rule tests run on a plain local PostgreSQL 15+ (not your Supabase proje
 ```bash
 createdb solecare_test
 psql -d solecare_test -f supabase/tests/_local_stub.sql
-for f in supabase/migrations/2026110800000{1,2,3,4}_*.sql; do psql -d solecare_test -v ON_ERROR_STOP=1 -f "$f"; done
+for f in supabase/migrations/2026110800000{1,2,3,4}_*.sql supabase/migrations/20261207000007_*.sql; do psql -d solecare_test -v ON_ERROR_STOP=1 -f "$f"; done
 psql -d solecare_test -v ON_ERROR_STOP=1 -f supabase/tests/rules_test.sql   # ends with: ALL DATABASE TESTS PASSED
 ```
 
