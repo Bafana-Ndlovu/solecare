@@ -114,4 +114,5 @@ npx eas-cli@latest build --platform android --profile preview
 
 - The 5-wrong-passwords lock is per email, so someone who knows an email could lock it for 15 minutes.
 - "Stay logged in 30 days" is enforced on the phone.
+- Before a pilot with real customers, switch from the legacy `anon` / `service_role` keys to the new publishable / secret API keys, update both Edge Functions to use them, then disable the legacy keys (Project Settings → API Keys). The dev project's legacy service role key was exposed in a screenshot during setup on 7 Dec 2026.
 - Sample photos in `supabase/seed/photos` are placeholders; replace them with photos you have the right to use before the pilot.
