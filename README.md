@@ -7,7 +7,7 @@ The full spec is in [`docs/PRD.md`](docs/PRD.md) (v0.5); the build plan and test
 |---|---|
 | App | Expo SDK 58, React Native 0.88, Expo Router, NativeWind 4, TypeScript |
 | Backend | Supabase: Postgres + Row-Level Security, Auth (email + password), Storage (`pair-photos`, private), Edge Functions, pg_cron |
-| Tests | Jest (27 rule tests), SQL rule tests (`supabase/tests/rules_test.sql`) |
+| Tests | Jest: 27 rule tests + 18 screen tests (React Native Testing Library), ESLint, SQL rule tests (`supabase/tests/rules_test.sql`) |
 
 ## 1. One-time setup
 
@@ -75,7 +75,8 @@ Every rule (prices, slot limit, status steps, totals) is enforced by the databas
 ## 3. Tests
 
 ```bash
-npm test            # Jest: BR1, BR2, BR4, BR5, BR6, BR8, BR9, BR11, BR12, BR14, formats, messages
+npm test            # Jest: rule tests (tests/rules.test.ts) + screen tests (tests/screens/)
+npm run lint        # ESLint (Expo config)
 npm run typecheck   # TypeScript
 ```
 
@@ -87,6 +88,11 @@ psql -d solecare_test -f supabase/tests/_local_stub.sql
 for f in supabase/migrations/2026110800000{1,2,3,4}_*.sql; do psql -d solecare_test -v ON_ERROR_STOP=1 -f "$f"; done
 psql -d solecare_test -v ON_ERROR_STOP=1 -f supabase/tests/rules_test.sql   # ends with: ALL DATABASE TESTS PASSED
 ```
+
+Screen tests (`tests/screens/`) render real screens with a fake Supabase client and check what the user sees:
+S3 Log in (wrong password, lock-out, unverified email, success), S2 Sign up (field errors, 18+ and Privacy Notice
+checkboxes, +27 phone, duplicate email), S5 My orders (empty, list, 3-active-orders limit, error state),
+M4 Rate service and M5 Confirm delivery.
 
 Manual tests: the checklist in `IMPLEMENTATION_PLAN.md` section 6.
 
