@@ -85,7 +85,8 @@ export default function JobDetailsScreen() {
 
   const footer = isPickup ? (
     <>
-      <View className="mb-3 flex-row">
+      {/* Stacked, full width: "Customer not available" is too long to share a row at 360 px */}
+      <View className="mb-3 gap-3">
         <Button
           label="Photograph pairs"
           kind="secondary"
@@ -95,7 +96,6 @@ export default function JobDetailsScreen() {
             const next = pairs.find((p) => p.pair_status === 'waiting') ?? pairs[0];
             router.push({ pathname: '/job/[id]/capture', params: { id: job.id, pairId: next.id } });
           }}
-          className="flex-1"
         />
         {allWaiting ? (
           <Button
@@ -111,7 +111,6 @@ export default function JobDetailsScreen() {
                 },
               )
             }
-            className="ml-2 flex-1"
           />
         ) : null}
       </View>
