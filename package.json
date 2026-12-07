@@ -62,6 +62,7 @@
   },
   "private": true,
   "jest": {
+    "testTimeout": 30000,
     "projects": [
       {
         "displayName": "rules",
@@ -84,8 +85,7 @@
         ],
         "moduleNameMapper": {
           "^@/(.*)$": "<rootDir>/$1"
-        },
-        "testTimeout": 30000
+        }
       }
     ]
   },
