@@ -1,5 +1,5 @@
 /// <reference types="jest" />
-// Automated tests for the riskiest rules (PRD 11.1 / MASTER.md 6.1): BR1, BR2, BR4, BR5, BR6, BR8, BR9, BR14
+// Automated tests for the riskiest rules (PRD 11.1 / IMPLEMENTATION_PLAN.md 6.1): BR1, BR2, BR4, BR5, BR6, BR8, BR9, BR14
 import {
   afterMissedPickup,
   bookingDates,

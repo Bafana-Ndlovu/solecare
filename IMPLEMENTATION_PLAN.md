@@ -1,4 +1,4 @@
-# SoleCare – MASTER.md (build plan)
+# SoleCare – IMPLEMENTATION_PLAN.md (build plan)
 
 Source of truth: `docs/PRD.md` (v0.5). If this file and the PRD disagree, the PRD wins and this file is updated.
 
@@ -50,7 +50,7 @@ solecare/
     tests/             # SQL rule tests for a local Postgres
   tests/               # Jest
   docs/PRD.md
-  MASTER.md
+  IMPLEMENTATION_PLAN.md
   .env.example
 ```
 
@@ -143,5 +143,5 @@ Tick each on a real Android phone (two phones or two logins for Customer + Runne
 
 | Date | Phase | What was done | Commit |
 |---|---|---|---|
-| 8 Nov 2026 | 0 | PRD v0.5, Stitch screens reviewed, MASTER.md created | — |
+| 8 Nov 2026 | 0 | PRD v0.5, Stitch screens reviewed, IMPLEMENTATION_PLAN.md created | — |
 | 8 Nov 2026 | 1–4 | Built in one go at Bafana's request: full backend (6 migrations, 2 Edge Functions, seed) and all screens S1–S11, M1–M6. Jest 27/27 pass, SQL rule tests pass, TypeScript clean, Android bundle builds. Not yet run against a real Supabase project or on a phone. | — |

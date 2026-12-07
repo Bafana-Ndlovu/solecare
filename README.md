@@ -1,7 +1,7 @@
 # SoleCare
 
 Doorstep sneaker cleaning for your community. Android app (Expo + React Native) with a Supabase backend.
-The full spec is in [`docs/PRD.md`](docs/PRD.md) (v0.5); the build plan and test checklist are in [`MASTER.md`](MASTER.md).
+The full spec is in [`docs/PRD.md`](docs/PRD.md) (v0.5); the build plan and test checklist are in [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md).
 
 | Layer | What |
 |---|---|
@@ -88,7 +88,7 @@ for f in supabase/migrations/2026110800000{1,2,3,4}_*.sql; do psql -d solecare_t
 psql -d solecare_test -v ON_ERROR_STOP=1 -f supabase/tests/rules_test.sql   # ends with: ALL DATABASE TESTS PASSED
 ```
 
-Manual tests: the checklist in `MASTER.md` section 6.
+Manual tests: the checklist in `IMPLEMENTATION_PLAN.md` section 6.
 
 ## 4. Build an APK (Phase 5)
 

@@ -785,7 +785,7 @@ The field types are those allowed by the template. Every Order and Pair field sh
 
 | Layer | Choice (with version) | Why |
 |---|---|---|
-| Frontend | React Native with Expo and Expo Router, current stable SDK when Phase 1 starts (the exact version is recorded in MASTER.md) | Covered in the course; Android now, iPhone later from the same code |
+| Frontend | React Native with Expo and Expo Router, current stable SDK when Phase 1 starts (the exact version is recorded in IMPLEMENTATION_PLAN.md) | Covered in the course; Android now, iPhone later from the same code |
 | Styling | NativeWind | Tailwind-style classes |
 | Backend / API | Supabase | Log-in, database, storage and scheduled jobs in one service |
 | Database | PostgreSQL (Supabase) | Relations between Orders, Pairs and photos; Row-Level Security |
@@ -796,7 +796,7 @@ The field types are those allowed by the template. Every Order and Pair field sh
 | Hosting / how you share the demo | APK built with Expo EAS; Expo Go for daily testing | Testers can install the APK |
 | Language and package manager | TypeScript, npm, Node.js 20 LTS | Fewer type bugs |
 | Testing | Jest for BR1, BR2, BR4, BR5, BR6 (totals and nothing-collected cancel), BR8, BR9 and BR14; manual checklist for all T- criteria | Price, slot and status rules are the riskiest |
-| Version control | GitHub repository | Save this PRD as docs/PRD.md and MASTER.md in the root folder |
+| Version control | GitHub repository | Save this PRD as docs/PRD.md and IMPLEMENTATION_PLAN.md in the root folder |
 
 **11.2 Third-party services:** None beyond Supabase. Payments are cash or EFT paid to the Runner (BR10), so no payment service or key is needed in v1.
 
@@ -844,11 +844,11 @@ Real values live in a .env file that is never uploaded to GitHub. A .env.example
 - `supabase/migrations/`: tables, triggers, Row-Level Security policies, cron jobs
 - `supabase/seed/`: seed script, sample photos, README with test passwords
 - `tests/`: Jest tests
-- `docs/PRD.md` and `MASTER.md` in the root
+- `docs/PRD.md` and `IMPLEMENTATION_PLAN.md` in the root
 
 ### 11.7 Testing plan
 
-- Every T- criterion is tested manually on a real Android phone, using the checklist in MASTER.md. Customer and Runner tests use two phones or two logins.
+- Every T- criterion is tested manually on a real Android phone, using the checklist in IMPLEMENTATION_PLAN.md. Customer and Runner tests use two phones or two logins.
 - BR1, BR2, BR4, BR5, BR6, BR8, BR9 and BR14 get automated Jest tests.
 - Test accounts are listed in 10.4.
 - 5-minute demo script:
@@ -945,7 +945,7 @@ Closed:
 
 - ~~Confirm the prices and delivery fee~~ → Confirmed: Basic R90, Deep R140, Premium R220, delivery R35, free from R300 (BR1, BR2) (closed 8 Nov 2026).
 - ~~Compensation policy if a Pair is damaged or lost~~ → BR16 (closed 8 Nov 2026).
-- ~~Expo SDK version to lock in Phase 1~~ → Use the latest stable Expo SDK on the day Phase 1 starts and record the exact number in MASTER.md. On 8 Nov 2026 the newest release listed on expo.dev is SDK 58 (closed 8 Nov 2026).
+- ~~Expo SDK version to lock in Phase 1~~ → Use the latest stable Expo SDK on the day Phase 1 starts and record the exact number in IMPLEMENTATION_PLAN.md. On 8 Nov 2026 the newest release listed on expo.dev is SDK 58 (closed 8 Nov 2026).
 - ~~Where the Privacy Notice page is hosted~~ → Google Sites (closed 8 Nov 2026).
 - ~~Confirm the milestone dates~~ → All dates in 13.4 confirmed (closed 8 Nov 2026).
 
@@ -959,9 +959,9 @@ Closed:
 | M0: Idea submitted | SoleCare App Concept Document | Concept document | Done |
 | M1: PRD approved | This PRD, Status = Approved, signed off | docs/PRD.md | 13 Nov 2026 |
 | M2: Design ready | Style guide and every screen in 8.1 generated and checked | Link: ________ | 27 Nov 2026 |
-| M3: MASTER.md ready | Generated and checked against this PRD | MASTER.md | 4 Dec 2026 |
+| M3: IMPLEMENTATION_PLAN.md ready | Generated and checked against this PRD | IMPLEMENTATION_PLAN.md | 4 Dec 2026 |
 | M4: MVP built | All Must features working on a real Android phone | Links: ________ | 12 Feb 2027 |
-| M5: Tested and demoed | Every T- test passed; demo script presented | Test checklist in MASTER.md | 26 Feb 2027 |
+| M5: Tested and demoed | Every T- test passed; demo script presented | Test checklist in IMPLEMENTATION_PLAN.md | 26 Feb 2027 |
 
 ---
 
