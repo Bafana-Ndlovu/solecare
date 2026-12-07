@@ -117,16 +117,18 @@ Tick each on a real Android phone (two phones or two logins for Customer + Runne
 
 ### 6.3 Manual (T- criteria)
 
+Ticked items were tested on 7 Dec 2026 on an Android phone (Expo Go) against the real Supabase project: full journey Lindiwe books → Sizwe photographs and collects → admin moves to cleaning / ready → Sizwe delivers (cash) → Lindiwe sees photos, rates and reports.
+
 **US1 Sign up:** [ ] T-US1-1 [ ] T-US1-2 [ ] T-US1-3 [ ] T-US1-4
 **US2 Log in / reset:** [ ] T-US2-1 [ ] T-US2-2 [ ] T-US2-3 [ ] T-US2-4 [ ] T-US2-5 [ ] T-US2-6
-**US3 Book:** [ ] T-US3-1 [ ] T-US3-2 [ ] T-US3-3 [ ] T-US3-4 [ ] T-US3-5
-**US4 Runner jobs:** [ ] T-US4-1 [ ] T-US4-2 [ ] T-US4-3 [ ] T-US4-4
-**US5 Photograph:** [ ] T-US5-1 [ ] T-US5-2 [ ] T-US5-3 [ ] T-US5-4 [ ] T-US5-5 [ ] T-US5-6
-**US6 Photo record:** [ ] T-US6-1 [ ] T-US6-2 [ ] T-US6-3 [ ] T-US6-4
-**US7 Track:** [ ] T-US7-1 [ ] T-US7-2 [ ] T-US7-3 [ ] T-US7-4 [ ] T-US7-5
-**US8 Deliver:** [ ] T-US8-1 [ ] T-US8-2 [ ] T-US8-3
-**US9 Report:** [ ] T-US9-1 [ ] T-US9-2 [ ] T-US9-3
-**US10 Rate:** [ ] T-US10-1 [ ] T-US10-2 [ ] T-US10-3
+**US3 Book:** [x] T-US3-1 [ ] T-US3-2 [x] T-US3-3 [x] T-US3-4 [ ] T-US3-5
+**US4 Runner jobs:** [x] T-US4-1 [x] T-US4-2 [ ] T-US4-3 [ ] T-US4-4
+**US5 Photograph:** [x] T-US5-1 [ ] T-US5-2 [ ] T-US5-3 [ ] T-US5-4 [ ] T-US5-5 [ ] T-US5-6
+**US6 Photo record:** [x] T-US6-1 [ ] T-US6-2 [ ] T-US6-3 [ ] T-US6-4
+**US7 Track:** [x] T-US7-1 [x] T-US7-2 [ ] T-US7-3 [ ] T-US7-4 [ ] T-US7-5
+**US8 Deliver:** [x] T-US8-1 [x] T-US8-2 [x] T-US8-3
+**US9 Report:** [x] T-US9-1 [ ] T-US9-2 [ ] T-US9-3
+**US10 Rate:** [x] T-US10-1 [ ] T-US10-2 [ ] T-US10-3
 **US11 Profile:** [ ] T-US11-1 [ ] T-US11-2 [ ] T-US11-3 [ ] T-US11-4 [ ] T-US11-5 [ ] T-US11-6
 
 ### 6.4 Edge cases (PRD 6.2)
