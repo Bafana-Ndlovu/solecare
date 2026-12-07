@@ -48,8 +48,9 @@ solecare/
     functions/         # delete-account (BR17), cleanup-photos (BR15)
     seed/              # seed.ts + sample photos (test password comes from .env SEED_PASSWORD)
     tests/             # SQL rule tests for a local Postgres
-  tests/               # Jest
+  tests/               # Jest: rules.test.ts (BR rules) + screens/ (screen tests)
   docs/PRD.md
+  docs/designs/        # Stitch screen designs S1–S11, M1–M6
   IMPLEMENTATION_PLAN.md
   .env.example
 ```
@@ -93,6 +94,15 @@ Tick each on a real Android phone (two phones or two logins for Customer + Runne
 - [x] BR8 Allowed status changes only
 - [x] BR9 Late after 3 working days (skips Sundays and ClosedDates)
 - [x] BR14 1st miss stays Booked; 2nd miss → Cancelled
+
+### 6.1b Automated (Jest screen tests + lint) — rework
+
+- [x] S3 Log in: button state, wrong password, lock-out, unverified email, success
+- [x] S2 Sign up: field errors, 18+ and Privacy Notice checkboxes, +27 phone, duplicate email
+- [x] S5 My orders: empty state, order list, 3-active-orders limit, error state
+- [x] M4 Rate service, M5 Confirm delivery
+- [x] `npm run lint` clean
+- [x] SQL rule tests pass on local PostgreSQL 16 (migrations 0001–0004)
 
 ### 6.2 Database / security spot-checks — Phase 1
 
@@ -145,3 +155,4 @@ Tick each on a real Android phone (two phones or two logins for Customer + Runne
 |---|---|---|---|
 | 8 Nov 2026 | 0 | PRD v0.5, Stitch screens reviewed, IMPLEMENTATION_PLAN.md created | — |
 | 8 Nov 2026 | 1–4 | Built in one go at Bafana's request: full backend (6 migrations, 2 Edge Functions, seed) and all screens S1–S11, M1–M6. Jest 27/27 pass, SQL rule tests pass, TypeScript clean, Android bundle builds. Not yet run against a real Supabase project or on a phone. | — |
+| 7 Dec 2026 | Rework | Build feedback (59/100): renamed MASTER.md → IMPLEMENTATION_PLAN.md; added ESLint + `npm run lint` and fixed all lint errors; added 18 screen tests (Jest 45/45); added docs/designs/. Each fix is its own commit. Still to do: real Supabase project, phone tests 6.2–6.5, Loom. | see git log |
