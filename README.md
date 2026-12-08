@@ -7,6 +7,7 @@ The full spec is in [`docs/PRD.md`](docs/PRD.md) (v0.5); the build plan and test
 
 **Live web demo:** https://solecare-three.vercel.app (test accounts in section 1.3; the password is shared with markers in the submission message)  
 **Demo video (Loom):** https://www.loom.com/share/d593835f7cd643d2bd75e574aca93a26  
+**Privacy Notice:** https://solecare-three.vercel.app/privacy.html ([`public/privacy.html`](public/privacy.html))  
 **Screen designs (Stitch):** [`docs/designs/`](docs/designs/)
 
 ### Screenshots
@@ -162,7 +163,7 @@ npx eas-cli@latest build --platform android --profile preview
 
 ## 7. Known limits (v1)
 
-- Street address suggestions (Sign up, Profile) come from [Photon](https://photon.komoot.io), a free OpenStreetMap search run by komoot (Germany). What the user types in the street field is sent there, so the Privacy Notice must name it. No API key is needed, but the public service is for light use only. The suburb is filled in only when OpenStreetMap uses a SoleCare suburb name (e.g. Berea); otherwise the user picks it.
+- Street address suggestions (Sign up, Profile) come from [Photon](https://photon.komoot.io), a free OpenStreetMap search run by komoot (Germany). What the user types in the street field is sent there, so the Privacy Notice names it. No API key is needed, but the public service is for light use only. The suburb is filled in only when OpenStreetMap uses a SoleCare suburb name (e.g. Berea); otherwise the user picks it.
 - The 5-wrong-passwords lock is per email, so someone who knows an email could lock it for 15 minutes.
 - "Stay logged in 30 days" is enforced on the phone.
 - Sample photos in `supabase/seed/photos` are placeholders; replace them with photos you have the right to use before the pilot.

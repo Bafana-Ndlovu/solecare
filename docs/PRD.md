@@ -909,7 +909,7 @@ Real values live in a .env file that is never uploaded to GitHub. A .env.example
 | Reports and ratings | Quality and disputes | The user and Admin | Same | Until the account is deleted | S8 → M1 (not while a Report is Open) |
 
 - **Consent:** on S2, the unticked checkbox "I agree to the Privacy Notice" with a link to the notice. The notice is also linked on S8.
-- **Privacy Notice:** a simple web page, hosted on Google Sites, that says what is collected, why, who sees it and how to delete it, and names the country of the Supabase region.
+- **Privacy Notice:** a simple web page, kept in the repo (`public/privacy.html`) and served with the web version at https://solecare-three.vercel.app/privacy.html (changed from Google Sites on 8 Dec 2026), that says what is collected, why, who sees it and how to delete it, and names the country of the Supabase region.
 - **Under-18 users:** not allowed in v1 (Section 5).
 - **Data outside South Africa:** if the Supabase region is outside South Africa, the Privacy Notice says so.
 - **People in photos:** Runners are told on S11 to keep faces and other people out of photos.
