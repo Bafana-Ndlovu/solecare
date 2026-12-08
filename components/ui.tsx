@@ -336,7 +336,7 @@ export function Dialog({ visible, onClose, children }: { visible: boolean; onClo
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View className="flex-1 items-center justify-center bg-black/50 px-6">
-        <View className="w-full rounded-2xl bg-white p-6">{children}</View>
+        <View className="w-full max-w-[480px] rounded-2xl bg-white p-6">{children}</View>
       </View>
     </Modal>
   );
@@ -347,10 +347,13 @@ export function Sheet({ visible, onClose, title, children }: { visible: boolean;
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <View className="flex-1 justify-end bg-black/50">
-        <SafeAreaView edges={['bottom']} className="rounded-t-2xl bg-white px-4 pb-4 pt-3">
-          <View className="mb-3 h-1 w-10 self-center rounded-full bg-disabled" />
-          <Text className="mb-3 font-bold text-heading text-ink">{title}</Text>
-          {children}
+        <SafeAreaView edges={['bottom']} className="w-full max-w-[480px] self-center rounded-t-2xl bg-white">
+          {/* Padding on an inner View: on web, SafeAreaView replaces className padding with its own */}
+          <View className="px-4 pb-4 pt-3">
+            <View className="mb-3 h-1 w-10 self-center rounded-full bg-disabled" />
+            <Text className="mb-3 font-bold text-heading text-ink">{title}</Text>
+            {children}
+          </View>
         </SafeAreaView>
       </View>
     </Modal>
