@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Web only: the browser's square focus outline was drawn inside the rounded field border.
+   The field's own teal border (Field in components/ui.tsx) already shows which field has focus. */
+input:focus,
+textarea:focus {
+  outline: none;
+}
