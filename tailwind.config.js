@@ -2,6 +2,9 @@
 module.exports = {
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'],
   presets: [require('nativewind/preset')],
+  // The app is light only (app.json userInterfaceStyle). 'class' stops NativeWind on web from throwing
+  // "Cannot manually set color scheme" when the browser or an extension changes the page's class.
+  darkMode: 'class',
   theme: {
     extend: {
       // PRD 9.1
