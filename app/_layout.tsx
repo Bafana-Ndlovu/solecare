@@ -10,6 +10,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AuthProvider } from '@/hooks/auth';
@@ -33,10 +34,25 @@ export default function RootLayout() {
         <AuthProvider>
           <ToastProvider>
             <StatusBar style="dark" />
-            <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#FFFFFF' } }} />
+            <PhoneFrame>
+              <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#FFFFFF' } }} />
+            </PhoneFrame>
           </ToastProvider>
         </AuthProvider>
       </NetworkProvider>
     </SafeAreaProvider>
+  );
+}
+
+/**
+ * On the web (the Vercel demo) the app is designed for phones, so keep it phone-width and centred
+ * instead of stretching across a laptop screen. On Android this renders the children unchanged.
+ */
+function PhoneFrame({ children }: { children: React.ReactNode }) {
+  if (Platform.OS !== 'web') return <>{children}</>;
+  return (
+    <View className="flex-1 items-center bg-card">
+      <View className="w-full max-w-[480px] flex-1 border-x border-line bg-white">{children}</View>
+    </View>
   );
 }

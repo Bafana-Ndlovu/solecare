@@ -46,27 +46,32 @@ export function SuburbPicker({
       {error ? <Text className="mt-1 text-small text-danger">{error}</Text> : null}
 
       <Modal visible={open} transparent animationType="slide" onRequestClose={() => setOpen(false)}>
-        <Pressable className="flex-1 bg-black/50" onPress={() => setOpen(false)} accessibilityLabel="Close" />
-        <SafeAreaView edges={['bottom']} className="max-h-96 rounded-t-2xl bg-white px-4 pt-4">
-          <Text className="mb-2 font-bold text-heading text-ink">Choose your suburb</Text>
-          <FlatList
-            data={active}
-            keyExtractor={(s) => s.id}
-            renderItem={({ item }) => (
-              <Pressable
-                accessibilityRole="radio"
-                accessibilityState={{ selected: item.id === value }}
-                onPress={() => {
-                  onChange(item.id);
-                  setOpen(false);
-                }}
-                className="min-h-12 justify-center border-b border-line"
-              >
-                <Text className={`text-body ${item.id === value ? 'font-semibold text-teal' : 'text-ink'}`}>{item.name}</Text>
-              </Pressable>
-            )}
-          />
-        </SafeAreaView>
+        <View className="flex-1 justify-end bg-black/50">
+          <Pressable className="flex-1" onPress={() => setOpen(false)} accessibilityLabel="Close" />
+          <SafeAreaView edges={['bottom']} className="max-h-96 w-full max-w-[480px] self-center rounded-t-2xl bg-white">
+            {/* Padding on an inner View: on web, SafeAreaView replaces className padding with its own */}
+            <View className="flex-shrink px-4 pt-4">
+              <Text className="mb-2 font-bold text-heading text-ink">Choose your suburb</Text>
+              <FlatList
+                data={active}
+                keyExtractor={(s) => s.id}
+                renderItem={({ item }) => (
+                  <Pressable
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: item.id === value }}
+                    onPress={() => {
+                      onChange(item.id);
+                      setOpen(false);
+                    }}
+                    className="min-h-12 justify-center border-b border-line"
+                  >
+                    <Text className={`text-body ${item.id === value ? 'font-semibold text-teal' : 'text-ink'}`}>{item.name}</Text>
+                  </Pressable>
+                )}
+              />
+            </View>
+          </SafeAreaView>
+        </View>
       </Modal>
     </View>
   );
