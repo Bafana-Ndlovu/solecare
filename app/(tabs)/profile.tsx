@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { SmallChip } from '@/components/chips';
 import { DeleteAccountDialog } from '@/components/modals';
+import { AddressField } from '@/components/AddressField';
 import { SuburbPicker } from '@/components/SuburbPicker';
 import { Banner, Button, Field, OfflineBanner, Placeholder, TabTitle } from '@/components/ui';
 import { useAuth } from '@/hooks/auth';
@@ -133,7 +134,7 @@ export default function Profile() {
           <Field label="Cell number" value={form.phone} onChangeText={set('phone')} keyboardType="phone-pad" error={errors.phone} />
           {!isRunner ? (
             <>
-              <Field label="Street address" value={form.street} onChangeText={set('street')} maxLength={80} error={errors.street} />
+              <AddressField value={form.street} onChangeText={set('street')} error={errors.street} onSuburbFound={setSuburbId} />
               <SuburbPicker value={suburbId} onChange={setSuburbId} error={errors.suburb} />
               <Field label="Delivery notes (optional)" placeholder="Gate code, dog, parking" value={form.notes} onChangeText={set('notes')} counter={150} />
             </>

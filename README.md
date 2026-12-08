@@ -162,6 +162,7 @@ npx eas-cli@latest build --platform android --profile preview
 
 ## 7. Known limits (v1)
 
+- Street address suggestions (Sign up, Profile) come from [Photon](https://photon.komoot.io), a free OpenStreetMap search run by komoot (Germany). What the user types in the street field is sent there, so the Privacy Notice must name it. No API key is needed, but the public service is for light use only. The suburb is filled in only when OpenStreetMap uses a SoleCare suburb name (e.g. Berea); otherwise the user picks it.
 - The 5-wrong-passwords lock is per email, so someone who knows an email could lock it for 15 minutes.
 - "Stay logged in 30 days" is enforced on the phone.
 - Sample photos in `supabase/seed/photos` are placeholders; replace them with photos you have the right to use before the pilot.

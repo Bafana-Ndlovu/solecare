@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Text } from 'react-native';
 
+import { AddressField } from '@/components/AddressField';
 import { SuburbPicker } from '@/components/SuburbPicker';
 import { Banner, Button, Checkbox, Field, Header, LinkText, Screen } from '@/components/ui';
 import { useOnline } from '@/hooks/network';
@@ -103,7 +104,17 @@ export default function SignUp() {
       <Field label="Full name" placeholder="Full name" value={form.fullName} onChangeText={set('fullName')} onBlur={touch('fullName')} error={show('fullName')} autoComplete="name" />
       <Field label="Email" placeholder="Email" value={form.email} onChangeText={set('email')} onBlur={touch('email')} error={show('email')} keyboardType="email-address" autoCapitalize="none" autoComplete="email" />
       <Field label="Cell number" placeholder="082 123 4567" value={form.phone} onChangeText={set('phone')} onBlur={touch('phone')} error={show('phone')} keyboardType="phone-pad" autoComplete="tel" />
-      <Field label="Street address" placeholder="12 Jacaranda Road" value={form.street} onChangeText={set('street')} onBlur={touch('street')} error={show('street')} maxLength={80} />
+      <AddressField
+        placeholder="12 Jacaranda Road"
+        value={form.street}
+        onChangeText={set('street')}
+        onBlur={touch('street')}
+        error={show('street')}
+        onSuburbFound={(id) => {
+          setSuburbId(id);
+          setTouched((t) => ({ ...t, suburb: true }));
+        }}
+      />
       <SuburbPicker value={suburbId} onChange={(id) => { setSuburbId(id); setTouched((t) => ({ ...t, suburb: true })); }} error={show('suburb')} />
       <Field label="Password" placeholder="Password" value={form.password} onChangeText={set('password')} onBlur={touch('password')} error={show('password')} helper={MSG.password} secure autoCapitalize="none" />
 
