@@ -3,8 +3,22 @@
 Doorstep sneaker cleaning for your community. Android app (Expo + React Native) with a Supabase backend.
 The full spec is in [`docs/PRD.md`](docs/PRD.md) (v0.5); the build plan and test checklist are in [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md).
 
-**Loom walkthrough:** https://www.loom.com/share/d593835f7cd643d2bd75e574aca93a26  
+**Demo video (Loom):** https://www.loom.com/share/d593835f7cd643d2bd75e574aca93a26  
 **Screen designs (Stitch):** [`docs/designs/`](docs/designs/)
+
+### Screenshots
+
+Taken on an Android phone (Expo Go) against the real Supabase project during testing on 7 Dec 2026.
+
+| My orders (S5) | Book pickup (S6) | Tracking (S7) |
+|---|---|---|
+| <img src="docs/screenshots/01-my-orders.jpg" width="220" alt="My orders with Booked and Delivered orders"> | <img src="docs/screenshots/02-book-pickup.jpg" width="220" alt="Book pickup with slots and the price summary"> | <img src="docs/screenshots/03-order-timeline.jpg" width="220" alt="Order timeline from Booked to Delivered"> |
+
+| Runner pickup (S10) | Confirm delivery (M5) | Paid, rate and report (S7) |
+|---|---|---|
+| <img src="docs/screenshots/04-runner-pickup.jpg" width="220" alt="Runner job with both pairs photographed"> | <img src="docs/screenshots/05-confirm-delivery.jpg" width="220" alt="Confirm delivery sheet with amount due"> | <img src="docs/screenshots/06-paid-rate-report.jpg" width="220" alt="Total paid in cash with Rate and Report buttons"> |
+
+The grey gear button in the corner is Expo Go's developer menu, not part of the app.
 
 | Layer | What |
 |---|---|
