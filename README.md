@@ -10,7 +10,7 @@ The full spec is in [`docs/PRD.md`](docs/PRD.md) (v0.5); the build plan and test
 |---|---|
 | App | Expo SDK 58, React Native 0.88, Expo Router, NativeWind 4, TypeScript |
 | Backend | Supabase: Postgres + Row-Level Security, Auth (email + password), Storage (`pair-photos`, private), Edge Functions, pg_cron |
-| Tests | Jest: 27 rule tests + 18 screen tests (React Native Testing Library), ESLint, SQL rule tests (`supabase/tests/rules_test.sql`) |
+| Tests | Jest: 27 rule tests + 29 screen tests in [`tests/screens/`](tests/screens/) (React Native Testing Library), ESLint, SQL rule tests (`supabase/tests/rules_test.sql`) |
 
 ## 1. One-time setup
 
@@ -95,7 +95,8 @@ psql -d solecare_test -v ON_ERROR_STOP=1 -f supabase/tests/rules_test.sql   # en
 Screen tests (`tests/screens/`) render real screens with a fake Supabase client and check what the user sees:
 S3 Log in (wrong password, lock-out, unverified email, success), S2 Sign up (field errors, 18+ and Privacy Notice
 checkboxes, +27 phone, duplicate email), S5 My orders (empty, list, 3-active-orders limit, error state),
-M4 Rate service and M5 Confirm delivery.
+M4 Rate service and M5 Confirm delivery, S6 Book pickup (button state, price summary, too soon / full / closed slots,
+booking, slot filled while booking) and S7 Order details (timeline, photos, cancel, rating, error state).
 
 Manual tests: the checklist in `IMPLEMENTATION_PLAN.md` section 6.
 

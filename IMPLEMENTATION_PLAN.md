@@ -101,6 +101,8 @@ Tick each on a real Android phone (two phones or two logins for Customer + Runne
 - [x] S2 Sign up: field errors, 18+ and Privacy Notice checkboxes, +27 phone, duplicate email
 - [x] S5 My orders: empty state, order list, 3-active-orders limit, error state
 - [x] M4 Rate service, M5 Confirm delivery
+- [x] S6 Book pickup: button state, price summary, too soon / full / Sunday closed, booking, SLOT_FULL while booking
+- [x] S7 Order details: timeline, photo placeholder and photos, cancel (BR5), rating, error state
 - [x] `npm run lint` clean
 - [x] SQL rule tests pass on local PostgreSQL 16 (migrations 0001–0004)
 
