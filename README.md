@@ -133,13 +133,25 @@ git push -u origin fix/short-name  # 2. push, then open a pull request on GitHub
 # 3. CI runs on the pull request; merge when it is green, then: git checkout main && git pull
 ```
 
-## 4. Build an APK (Phase 5)
+## 4. Web version on Vercel
+
+The same app is exported as a web app (`npx expo export --platform web`, single-page output in `dist/`).
+[`vercel.json`](vercel.json) tells Vercel how to build it. One-time setup:
+
+1. Vercel → **Add New → Project** → import `Bafana-Ndlovu/solecare`. Framework preset: **Other** (the settings come from `vercel.json`).
+2. **Environment Variables**: `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` (the public anon key only, never the service role key) and `EXPO_PUBLIC_PRIVACY_URL`.
+3. Deploy. Every merge to `main` deploys again, and every pull request gets its own preview link.
+4. Supabase → Authentication → URL Configuration: add `https://<your-vercel-domain>/**` to **Redirect URLs** so password-reset links open the web app.
+
+The web version is for trying the app quickly. The runner's camera screen is built for a phone, so photos are best taken in the Android app.
+
+## 5. Build an APK (Phase 5)
 
 ```bash
 npx eas-cli@latest build --platform android --profile preview
 ```
 
-## 5. How it fits together
+## 6. How it fits together
 
 - **Reading** data: the app reads tables directly; Row-Level Security decides who sees which rows (`supabase/migrations/…_security.sql`).
 - **Changing** data: the app calls database functions (`book_order`, `cancel_order`, `runner_save_pair`, `runner_finish_pickup`, …) in `…_rpc.sql`. They check who is calling and apply the business rules. Errors come back as codes (e.g. `SLOT_FULL`) that `lib/errors.ts` turns into the exact PRD messages.
@@ -147,7 +159,7 @@ npx eas-cli@latest build --platform android --profile preview
 - **Scheduled jobs** (`…_cron.sql`): Late flag hourly (BR9), purge old notifications and 5-year-old anonymised orders daily (BR17), delete 90-day-old photos daily via the `cleanup-photos` Edge Function (BR15).
 - **Account deletion**: the `delete-account` Edge Function removes photos from Storage, anonymises Orders (BR17) and deletes the login.
 
-## 6. Known limits (v1)
+## 7. Known limits (v1)
 
 - The 5-wrong-passwords lock is per email, so someone who knows an email could lock it for 15 minutes.
 - "Stay logged in 30 days" is enforced on the phone.
