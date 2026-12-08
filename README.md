@@ -1,5 +1,7 @@
 # SoleCare
 
+[![CI](https://github.com/Bafana-Ndlovu/solecare/actions/workflows/ci.yml/badge.svg)](https://github.com/Bafana-Ndlovu/solecare/actions/workflows/ci.yml)
+
 Doorstep sneaker cleaning for your community. Android app (Expo + React Native) with a Supabase backend.
 The full spec is in [`docs/PRD.md`](docs/PRD.md) (v0.5); the build plan and test checklist are in [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md).
 
@@ -98,6 +100,23 @@ checkboxes, +27 phone, duplicate email), S5 My orders (empty, list, 3-active-ord
 M4 Rate service and M5 Confirm delivery.
 
 Manual tests: the checklist in `IMPLEMENTATION_PLAN.md` section 6.
+
+### Continuous integration
+
+GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs `npm run lint`, `npm run typecheck` and `npm test`
+(rule tests and screen tests) on every push and pull request.
+
+### How changes are made
+
+From 8 Dec 2026 every change goes on its own branch and is merged through a pull request once CI passes:
+
+```bash
+git checkout -b fix/short-name     # 1. new branch from main
+# ...change code, then:
+npm run lint && npm run typecheck && npm test
+git push -u origin fix/short-name  # 2. push, then open a pull request on GitHub
+# 3. CI runs on the pull request; merge when it is green, then: git checkout main && git pull
+```
 
 ## 4. Build an APK (Phase 5)
 
