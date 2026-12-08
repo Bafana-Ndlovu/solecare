@@ -5,6 +5,7 @@
 Doorstep sneaker cleaning for your community. Android app (Expo + React Native) with a Supabase backend.
 The full spec is in [`docs/PRD.md`](docs/PRD.md) (v0.5); the build plan and test checklist are in [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md).
 
+**Live web demo:** https://solecare-three.vercel.app (test accounts in section 1.3; the password is shared with markers in the submission message)  
 **Demo video (Loom):** https://www.loom.com/share/d593835f7cd643d2bd75e574aca93a26  
 **Screen designs (Stitch):** [`docs/designs/`](docs/designs/)
 
